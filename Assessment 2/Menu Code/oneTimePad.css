@@ -1,0 +1,105 @@
+/* General Styles */
+
+/* Styling for the entire body of the HTML document */
+body {
+    font-family: Arial, sans-serif; /* Setting font family */
+    background-color: #f3f3f3; /* Setting background color */
+    margin: 0; /* Resetting default margin */
+    padding: 0; /* Resetting default padding */
+}
+
+/* Styling for the main application container */
+.app {
+    max-width: 800px; /* Setting maximum width */
+    margin: 50px auto; /* Centering the container horizontally with top and bottom margin */
+    padding: 20px; /* Adding padding inside the container */
+    background-color: #fff; /* Setting background color */
+    border-radius: 10px; /* Adding rounded corners */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Adding shadow effect */
+}
+
+/* Styling for the main heading */
+h1 {
+    text-align: center; /* Centering text */
+}
+
+/* Styling for labels */
+label {
+    display: block; /* Setting labels to display as block elements */
+    margin-bottom: 5px; /* Adding space below labels */
+}
+
+/* Styling for textareas and number inputs */
+textarea,
+input[type="number"] {
+    width: 100%; /* Setting width to 100% */
+    padding: 10px; /* Adding padding */
+    margin-bottom: 10px; /* Adding space below inputs */
+    border-radius: 5px; /* Adding rounded corners */
+    border: 1px solid #ccc; /* Adding border */
+    box-sizing: border-box; /* Including padding and border in width calculation */
+}
+
+/* Styling for the encryption button */
+button.encrypt-btn {
+    width: 100%; /* Setting width to 100% */
+    padding: 10px; /* Adding padding */
+    margin-bottom: 10px; /* Adding space below button */
+    border-radius: 5px; /* Adding rounded corners */
+    border: none; /* Removing border */
+    background-color: #007bff; /* Setting background color */
+    color: #fff; /* Setting text color */
+    font-size: 16px; /* Setting font size */
+    cursor: pointer; /* Changing cursor to pointer on hover */
+    transition: background-color 0.3s ease; /* Adding transition effect */
+}
+
+/* Hover effect for the encryption button */
+button.encrypt-btn:hover {
+    background-color: #0056b3; /* Changing background color on hover */
+}
+
+/* Styling for the canvas element */
+canvas {
+    margin-top: 20px; /* Adding space above the canvas */
+    display: block; /* Setting canvas to display as block element */
+    max-width: 100%; /* Setting maximum width to 100% */
+    border-radius: 5px; /* Adding rounded corners */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Adding shadow effect */
+    transition: transform 0.5s ease; /* Adding transition effect for scaling */
+}
+
+/* Hover effect for the canvas */
+canvas:hover {
+    transform: scale(1.05); /* Scaling up the canvas on hover */
+}
+
+/* Page-Specific Styles */
+
+/* Additional styles for paragraphs */
+p {
+    text-align: center; /* Centering text */
+    margin-bottom: 20px; /* Adding space below paragraphs */
+}
+
+/* Styling for the return button */
+.returnButton {
+    display: block; /* Setting button to display as block element */
+    width: 200px; /* Setting button width */
+    margin: 0 auto; /* Centering button horizontally */
+    padding: 10px; /* Adding padding */
+    border: none; /* Removing border */
+    border-radius: 5px; /* Adding rounded corners */
+    background-color: #007bff; /* Setting background color */
+    color: #fff; /* Setting text color */
+    font-size: 16px; /* Setting font size */
+    text-align: center; /* Centering text */
+    text-decoration: none; /* Removing default text decoration */
+    cursor: pointer; /* Changing cursor to pointer on hover */
+    transition: background-color 0.3s ease; /* Adding transition effect */
+}
+
+/* Hover effect for the return button */
+.returnButton:hover {
+    background-color: #0056b3; /* Changing background color on hover */
+}

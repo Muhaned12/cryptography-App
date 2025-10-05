@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSA Encryption/Decryption</title>
+    <!-- Link to external CSS file for styling -->
+    <link rel="stylesheet" href="RSA.css">
+</head>
+<body>
+<!-- Main container for the application -->
+<div class="app">
+    <!-- Heading for the application -->
+    <h2>RSA Encryption/Decryption</h2>
+    <!-- Section for key generation, encryption, and decryption -->
+    <div>
+        <!-- Button to generate RSA key pair -->
+        <button onclick="generateKeys()">Generate Keys</button><br><br>
+        <!-- Textarea to input plaintext for encryption -->
+        <textarea id="plaintext" rows="4" placeholder="Enter text to encrypt"></textarea><br><br>
+        <!-- Button to trigger encryption -->
+        <button onclick="encrypt()">Encrypt</button><br><br>
+        <!-- Textarea to display encrypted text -->
+        <textarea id="encryptedText" rows="4" placeholder="Encrypted text"></textarea><br><br>
+        <!-- Button to trigger decryption -->
+        <button onclick="decrypt()">Decrypt</button><br><br>
+        <!-- Textarea to display decrypted text -->
+        <textarea id="decryptedText" rows="4" placeholder="Decrypted text"></textarea>
+    </div>
+</div>
+
+<!-- JavaScript code for RSA key generation, encryption, and decryption -->
+<script>
+    // Global variables to store RSA key pair
+    let publicKey;
+    let privateKey;
+
+    // Function to generate RSA key pair
+    function generateKeys() {
+        window.crypto.subtle.generateKey(
+            {
+                name: "RSA-OAEP",
+                modulusLength: 2048,
+                publicExponent: new Uint8Array([0x01, 0x00, 0x01]),
+                hash: "SHA-256",
+            },
+            true,
+            ["encrypt", "decrypt"]
+        ).then((keys) => {
+            // Store generated keys in global variables
+            publicKey = keys.publicKey;
+            privateKey = keys.privateKey;
+            console.log("Keys generated:", publicKey, privateKey);
+        }).catch(console.error);
+    }
+
+    // Function to encrypt plaintext using RSA public key
+    async function encrypt() {
+        const plaintext = document.getElementById("plaintext").value;
+        const encodedText = new TextEncoder().encode(plaintext);
+        const encryptedData = await window.crypto.subtle.encrypt(
+            {
+                name: "RSA-OAEP"
+            },
+            publicKey,
+            encodedText
+        );
+        const encryptedText = new Uint8Array(encryptedData);
+        document.getElementById("encryptedText").value = btoa(String.fromCharCode(...encryptedText));
+    }
+
+    // Function to decrypt encrypted text using RSA private key
+    async function decrypt() {
+        const encryptedText = document.getElementById("encryptedText").value;
+        const encryptedData = new Uint8Array(atob(encryptedText).split('').map(c => c.charCodeAt(0)));
+        const decryptedData = await window.crypto.subtle.decrypt(
+            {
+                name: "RSA-OAEP"
+            },
+            privateKey,
+            encryptedData
+        );
+        const decryptedText = new TextDecoder().decode(decryptedData);
+        document.getElementById("decryptedText").value = decryptedText;
+    }
+</script>
+<!-- Return link to main menu -->
+<a href="index.html" class="returnButton">Return to Main Menu</a>
+</body>
+</html>

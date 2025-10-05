@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>XOR Cipher </title>
+  <link rel="stylesheet" href="xorcipher.css">
+</head>
+<body>
+<div class="app">
+  <h1>XOR Cipher </h1>
+  <label for="message">Message:</label>
+  <input type="text" id="message"><br><br>
+  <label for="key">Key:</label>
+  <input type="text" id="key"><br><br>
+  <label for="file-input">File:</label>
+  <input type="file" id="file-input"><br><br>
+  <button class="encrypt-btn" onclick="encryptData()">Encrypt</button>
+  <button class="encrypt-btn" onclick="decryptData()">Decrypt</button>
+  <p id="result"></p>
+  <a href="#" id="download-link" download>Download encrypted/decrypted file</a>
+</div>
+<a href="index.html" class="returnButton">Return to Main Menu</a>
+<script>
+  // Function to perform XOR encryption/decryption
+  function xorCipher(data, key) {
+    let result = new Uint8Array(data.length);
+    for (let i = 0; i < data.length; i++) {
+      result[i] = data[i] ^ key.charCodeAt(i % key.length);
+    }
+    return result;
+  }
+
+  // Function to encrypt the data
+  function encryptData() {
+    const message = document.getElementById('message').value;
+    const key = document.getElementById('key').value;
+    const fileInput = document.getElementById('file-input');
+
+    if (message.length === 0 && fileInput.files.length === 0) {
+      alert("Please enter a message or select a file.");
+      return;
+    }
+
+    if (key.length === 0) {
+      alert("Please enter a key.");
+      return;
+    }
+
+    if (message.length > 0) {
+      const encryptedMessage = xorCipher(new TextEncoder().encode(message), key);
+      document.getElementById('result').innerHTML = 'Encrypted Message: ' + new TextDecoder().decode(encryptedMessage);
+    }
+
+    if (fileInput.files.length > 0) {
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        const encryptedData = xorCipher(new Uint8Array(reader.result), key);
+        const blob = new Blob([encryptedData], { type: file.type });
+        const downloadLink = document.getElementById('download-link');
+        downloadLink.href = URL.createObjectURL(blob);
+        downloadLink.download = `encrypted_${file.name}`;
+        downloadLink.style.display = 'inline';
+      };
+      reader.readAsArrayBuffer(file);
+    }
+  }
+
+  // Function to decrypt the data
+  function decryptData() {
+    const message = document.getElementById('message').value;
+    const key = document.getElementById('key').value;
+    const fileInput = document.getElementById('file-input');
+
+    if (message.length === 0 && fileInput.files.length === 0) {
+      alert("Please enter a message or select a file.");
+      return;
+    }
+
+    if (key.length === 0) {
+      alert("Please enter a key.");
+      return;
+    }
+
+    if (message.length > 0) {
+      const decryptedMessage = xorCipher(new TextEncoder().encode(message), key);
+      document.getElementById('result').innerHTML = 'Decrypted Message: ' + new TextDecoder().decode(decryptedMessage);
+    }
+
+    if (fileInput.files.length > 0) {
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        const decryptedData = xorCipher(new Uint8Array(reader.result), key);
+        const blob = new Blob([decryptedData], { type: file.type });
+        const downloadLink = document.getElementById('download-link');
+        downloadLink.href = URL.createObjectURL(blob);
+        downloadLink.download = `decrypted_${file.name}`;
+        downloadLink.style.display = 'inline';
+      };
+      reader.readAsArrayBuffer(file);
+    }
+  }
+</script>
+</body>
+</html>

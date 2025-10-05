@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One-Time Pad Encryption</title>
+    <link rel="stylesheet" href="oneTimePad.css"> <!-- Importing CSS stylesheet -->
+</head>
+<body>
+
+<div class="app">
+    <h1>One-Time Pad Encryption</h1>
+
+    <!-- Textarea for entering plaintext -->
+    <textarea id="plaintext" rows="5" cols="50" placeholder="Enter plaintext"></textarea><br>
+
+    <!-- Button to trigger encryption -->
+    <button class="encrypt-btn" onclick="encrypt()">Encrypt</button><br>
+
+    <!-- Input field for entering one-time pad key -->
+    <label for="key">Enter one-time pad key:</label>
+    <input type="text" id="key"><br>
+
+    <!-- Textarea for entering ciphertext -->
+    <textarea id="ciphertext" rows="5" cols="50" placeholder="Enter encrypted text"></textarea><br>
+
+    <!-- Button to trigger decryption -->
+    <button class="encrypt-btn" onclick="decrypt()">Decrypt</button><br>
+
+    <!-- Textarea for displaying decrypted text -->
+    <textarea id="decryptedText" rows="5" cols="50" placeholder="Decrypted text" readonly></textarea><br>
+</div>
+
+<!-- Link to return to main menu -->
+<a href="index.html" class="returnButton">Return to Main Menu</a>
+
+<script>
+    // Function to encrypt plaintext using one-time pad encryption
+    function encrypt() {
+        var plaintext = document.getElementById("plaintext").value;
+        var key = document.getElementById("key").value;
+
+        // Validate key length
+        if (key.length < plaintext.length) {
+            alert("Key length should be at least the same as the plaintext length.");
+            return;
+        }
+
+        // Repeat key if it's shorter than plaintext
+        if (key.length > plaintext.length) {
+            key = key.substring(0, plaintext.length);
+        }
+
+        // Perform encryption
+        var ciphertext = "";
+        for (var i = 0; i < plaintext.length; i++) {
+            var charCode = plaintext.charCodeAt(i) ^ key.charCodeAt(i);
+            ciphertext += String.fromCharCode(charCode);
+        }
+
+        // Display ciphertext
+        document.getElementById("ciphertext").value = ciphertext;
+    }
+
+    // Function to decrypt ciphertext using one-time pad decryption
+    function decrypt() {
+        var ciphertext = document.getElementById("ciphertext").value;
+        var key = document.getElementById("key").value;
+
+        // Validate key length
+        if (key.length < ciphertext.length) {
+            alert("Key length should be at least the same as the ciphertext length.");
+            return;
+        }
+
+        // Repeat key if it's shorter than ciphertext
+        if (key.length > ciphertext.length) {
+            key = key.substring(0, ciphertext.length);
+        }
+
+        // Perform decryption
+        var decryptedText = "";
+        for (var i = 0; i < ciphertext.length; i++) {
+            var charCode = ciphertext.charCodeAt(i) ^ key.charCodeAt(i);
+            decryptedText += String.fromCharCode(charCode);
+        }
+
+        // Display decrypted text
+        document.getElementById("decryptedText").value = decryptedText;
+    }
+</script>
+
+</body>
+</html>

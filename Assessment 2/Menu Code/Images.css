@@ -1,0 +1,87 @@
+body {
+    /* Set font family, background color, margin, and padding for the entire page */
+    font-family: Arial, sans-serif;
+    background-color: #f3f3f3;
+    margin: 0;
+    padding: 0;
+}
+
+.app {
+    /* Styles for the main container of the application */
+    max-width: 800px;
+    margin: 50px auto; /* Center the container horizontally with some top margin */
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Add a subtle shadow effect */
+}
+
+h1 {
+    /* Center-align the heading */
+    text-align: center;
+}
+
+label {
+    /* Styles for form labels */
+    display: block; /* Display labels as blocks to ensure proper spacing */
+    margin-bottom: 5px; /* Add some bottom margin for spacing */
+}
+
+textarea,
+input[type="text"] {
+    /* Styles for text input fields and text areas */
+    width: 100%; /* Take up full width */
+    padding: 10px; /* Add padding */
+    margin-bottom: 10px; /* Add some bottom margin for spacing */
+    border-radius: 5px; /* Add border radius for rounded corners */
+    border: 1px solid #ccc; /* Add a border */
+    box-sizing: border-box; /* Ensure padding and border are included in the width */
+}
+
+button {
+    /* Styles for buttons */
+    width: 100%; /* Take up full width */
+    padding: 10px; /* Add padding */
+    margin-bottom: 10px; /* Add some bottom margin for spacing */
+    border-radius: 5px; /* Add border radius for rounded corners */
+    border: none; /* Remove default border */
+    background-color: #007bff; /* Button background color */
+    color: #fff; /* Text color */
+    font-size: 16px; /* Font size */
+    cursor: pointer; /* Change cursor to pointer on hover */
+    transition: background-color 0.3s ease; /* Smooth transition for background color change */
+}
+
+button:hover {
+    /* Styles for button hover state */
+    background-color: #0056b3; /* Darker background color on hover */
+}
+
+/* Page-Specific Styles */
+p {
+    /* Styles for paragraphs */
+    text-align: center; /* Center-align paragraphs */
+    margin-bottom: 20px; /* Add some bottom margin for spacing */
+}
+
+.returnButton {
+    /* Styles for return button */
+    display: block; /* Display as block element */
+    width: 200px; /* Set width */
+    margin: 0 auto; /* Center horizontally */
+    padding: 10px; /* Add padding */
+    border: none; /* Remove default border */
+    border-radius: 5px; /* Add border radius for rounded corners */
+    background-color: #007bff; /* Button background color */
+    color: #fff; /* Text color */
+    font-size: 16px; /* Font size */
+    text-align: center; /* Center-align text */
+    text-decoration: none; /* Remove default underline */
+    cursor: pointer; /* Change cursor to pointer on hover */
+    transition: background-color 0.3s ease; /* Smooth transition for background color change */
+}
+
+.returnButton:hover {
+    /* Styles for return button hover state */
+    background-color: #0056b3; /* Darker background color on hover */
+}

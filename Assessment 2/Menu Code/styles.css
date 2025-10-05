@@ -1,0 +1,161 @@
+/*
+   Setting basic styles for the body element, including font, background color,
+   margin, and padding.
+*/
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 0;
+}
+
+/*
+   Styling for level 1 headings (h1), including center alignment and text color.
+*/
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+/*
+   Styling for the menu list, removing default list styles, and centering the menu.
+*/
+.menu {
+    list-style-type: none;
+    padding: 0;
+    margin: 20px auto;
+    width: 80%;
+    text-align: center;
+}
+
+/*
+   Styling for individual menu items, including background color, text color,
+   padding, and border radius. Also, transitions the background color on hover.
+*/
+.menuItem {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+/*
+   Styling for menu items on hover, changing the background color.
+*/
+.menuItem:hover {
+    background-color: #0056b3;
+}
+
+/*
+   Styling for submenu, including background color, padding, border radius, box shadow,
+   and animation for fade in effect.
+*/
+.subMenu {
+    background-color: #fff;
+    border-radius: 5px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/*
+   Styling for paragraph elements within the submenu, adding margin at the bottom.
+*/
+.subMenu p {
+    margin-bottom: 15px;
+}
+
+/*
+   Styling for links within the submenu, including text color and transition effect.
+*/
+.subMenu a {
+    display: block;
+    text-align: center;
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+/*
+   Styling for submenu links on hover, changing the text color.
+*/
+.subMenu a:hover {
+    color: #0056b3;
+}
+
+/*
+   Keyframes animation for fade in effect.
+*/
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*
+   Styling for button container, including center alignment and margin top.
+*/
+.buttonContainer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/*
+   Styling for buttons within the button container, including padding, background color,
+   text color, border, border radius, margin, cursor, and transition effect.
+*/
+.buttonContainer button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    margin: 0 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/*
+   Styling for buttons within the button container on hover, changing the background color.
+*/
+.buttonContainer button:hover {
+    background-color: #0056b3;
+}
+
+/*
+   Styling for return button, including display, width, margin, padding, border,
+   border radius, background color, text color, font size, text alignment, cursor,
+   and transition effect.
+*/
+.returnButton {
+    display: block;
+    width: 200px;
+    margin: 0 auto;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: #fff;
+    font-size: 16px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/*
+   Styling for return button on hover, changing the background color.
+*/
+.returnButton:hover {
+    background-color: #0056b3;
+}

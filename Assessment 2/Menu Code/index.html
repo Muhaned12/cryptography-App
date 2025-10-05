@@ -1,0 +1,84 @@
+<!-- Declare the document type as HTML5 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Set the character encoding to UTF-8 -->
+    <meta charset="UTF-8">
+    <!-- Set the viewport for responsive design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Set the title of the web page -->
+    <title>Cryptography Menu</title>
+    <!-- Link to an external CSS file for styling -->
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <!-- Include the Chart.js library for creating charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<!-- Main heading of the page -->
+<h1>Cryptography Menu</h1>
+<!-- Unordered list for the main menu items -->
+<ul class="menu">
+    <li><a href="classicCipher.html" onclick="showSubMenu('classicCipher')" class="menuItem">Classic Cipher</a></li>
+    <li><a href="oneTimePad.html" onclick="showSubMenu('oneTimePad')" class="menuItem">One-time Pad</a></li>
+    <li><a href="xorcipher.html" onclick="showSubMenu('xorCipher')" class="menuItem">xor-cipher</a></li>
+    <li><a href="DESBlockCipher.html" onclick="showSubMenu('desCipher')" class="menuItem">DES Block Cipher</a></li>
+    <li><a href="Bit-WiseStreamCipher.html" onclick="showSubMenu('bitwiseStreamCipher')" class="menuItem">Bit-wise Stream Cipher</a></li>
+    <li><a href="Hash.html" onclick="showSubMenu('hash')" class="menuItem">Hash</a></li>
+    <li><a href="KeyedHash.html" onclick="showSubMenu('keyedHash')" class="menuItem">Keyed Hash</a></li>
+    <li><a href="#" onclick="showSubMenu('authenticatedEncrypt')" class="menuItem">Authenticated Encrypt (GCM)</a></li>
+    <li><a href="RSA.html" onclick="showSubMenu('rsa')" class="menuItem">RSA</a></li>
+    <li><a href="#" onclick="displayMetrics(userSelections)" class="menuItem">Metrics / Stats Function</a></li>
+</ul>
+<!-- Container div for sub-menus -->
+<div id="subMenus">
+    <div id="classicCipher" class="subMenu">
+        <p>Classic Cipher content goes here</p>
+        <a href="classicCipher.html" onclick="showMainMenu()">Return to Main Menu</a>
+    </div>
+    <div id="oneTimePad" class="subMenu">
+        <p>One-time Pad content goes here</p>
+        <a href="#" onclick="showMainMenu()">Return to Main Menu</a>
+    </div>
+    <div id="xorCipher" class="subMenu">
+        <p>Bit-wise XOR Cipher content goes here</p>
+        <a href="#" onclick="showMainMenu()">Return to Main Menu</a>
+    </div>
+    <div id="desCipher" class="subMenu">
+        <p>DES Block Cipher content goes here</p>
+        <a href="#" onclick="showMainMenu()">Return to Main Menu</a>
+    </div>
+    <div id="bitwiseStreamCipher" class="subMenu">
+        <p>Bit-wise Stream Cipher content goes here</p>
+        <a href="#" onclick="showMainMenu()">Return to Main Menu</a>
+    </div>
+    <div id="hash" class="subMenu">
+        <p>Hash content goes here</p>
+        <a href="#" onclick="showMainMenu()">Return to Main Menu</a>
+    </div>
+    <div id="keyedHash" class="subMenu">
+        <p>Choose One of the following </p>
+        <a href="#" onclick="showMainMenu()">Return to Main Menu</a>
+        <div id="keyedHashChoices" style="display:none;" class="buttonContainer">
+            <button onclick="showImages()">Images</button>
+            <button onclick="showDocuments()">Documents</button>
+        </div>
+    </div>
+    <div id="authenticatedEncrypt" class="subMenu">
+        <p>Plese chose one of the following</p>
+        <a href="Images.html" onclick="showMainMenu()">Image</a>
+        <a href="Docements.html" onclick="showMainMenu()">Docements</a>
+    </div>
+    <div id="rsa" class="subMenu">
+        <p>RSA content goes here</p>
+        <a href="#" onclick="showMainMenu()">Return to Main Menu</a>
+    </div>
+    <div id="metricsStats" class="subMenu">
+        <!-- Canvas element for displaying a chart -->
+        <canvas id="metricsChart"></canvas>
+        <a href="#" onclick="showMainMenu()">Return to Main Menu</a>
+    </div>
+</div>
+<!-- Include an external JavaScript file for interactivity -->
+<script src="script.js"></script>
+</body>
+</html>

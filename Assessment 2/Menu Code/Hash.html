@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Metadata for character encoding and viewport -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Title and stylesheet -->
+    <title>Hashing and CRC Demo</title>
+    <link rel="stylesheet" href="Hash.css">
+    <!-- CryptoJS library for cryptographic operations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+<!-- Main application content -->
+<h1>Hashing and CRC </h1>
+
+<section>
+    <!-- Hashing Section -->
+    <h2>Hashing</h2>
+    <!-- Using CryptoJS Library -->
+    <div>
+        <h3>Using CryptoJS Library</h3>
+        <!-- Input field and button for SHA-256 hashing -->
+        <label for="inputText">Enter text to hash (SHA-256):</label>
+        <input type="text" id="inputText" placeholder="Enter text"><br>
+        <button id="hashSHA256Button">Hash Text (SHA-256)</button><br>
+        <!-- Display area for hashed value -->
+        <div id="hashedValue"></div>
+    </div>
+
+    <div>
+        <!-- Input field and button for MD5 hashing -->
+        <label for="inputTextMD5">Enter text to hash (MD5):</label>
+        <input type="text" id="inputTextMD5" placeholder="Enter text"><br>
+        <button id="hashMD5Button">Hash Text (MD5)</button><br>
+        <!-- Display area for hashed value -->
+        <div id="hashedValueMD5"></div>
+    </div>
+
+    <div>
+        <!-- Input field and button for CRC32 hashing -->
+        <label for="inputTextCRC32">Enter text to hash (CRC32):</label>
+        <input type="text" id="inputTextCRC32" placeholder="Enter text"><br>
+        <button id="hashCRC32Button">Hash Text (CRC32)</button><br>
+        <!-- Display area for hashed value -->
+        <div id="hashedValueCRC32"></div>
+    </div>
+</section>
+
+<section>
+    <!-- Hashing and CRC Section -->
+    <h2>Hashing and CRC</h2>
+    <div>
+        <h3>Using Web Crypto API and Custom CRC Calculation</h3>
+        <!-- Input field and button for hashing message with SHA-256 -->
+        <label for="message">Enter message:</label>
+        <input type="text" id="message" placeholder="Enter message"><br>
+        <button id="hashMessageButton">Hash Message (SHA-256)</button>
+        <!-- Display area for hashed value -->
+        <p id="hashResult"></p>
+    </div>
+
+    <div>
+        <!-- Input field and button for CRC calculation -->
+        <label for="inputData">Enter data:</label>
+        <input type="text" id="inputData" placeholder="Enter data"><br>
+        <button id="calculateCRCButton">Calculate CRC</button>
+        <!-- Display area for CRC value -->
+        <p id="crcResult"></p>
+    </div>
+
+    <div>
+        <h3>CRC for Messages and Files</h3>
+        <!-- Textarea and button for CRC calculation -->
+        <label for="crcInput">Enter message or file contents:</label><br>
+        <textarea id="crcInput" rows="5" cols="50"></textarea><br>
+        <button id="calculateCRCForMessageOrFileButton">Calculate CRC</button>
+        <!-- Display area for CRC value -->
+        <p id="crcResultForMessageOrFile"></p>
+    </div>
+</section>
+
+<!-- JavaScript section -->
+<script type="module">
+    // Importing necessary functions from utils.js module
+    import {
+        hashSHA256,
+        hashMD5,
+        hashCRC32,
+        hashMessageWithWebCrypto,
+        calculateCRC,
+        calculateCRCForMessageOrFile
+    } from './utils.js';
+
+    // Event handler for hashing text with SHA-256
+    function hashSHA256Handler() {
+        const input = document.getElementById('inputText').value;
+        const hashedValue = hashSHA256(input);
+        document.getElementById('hashedValue').innerText = hashedValue;
+    }
+
+    // Event handler for hashing text with MD5
+    function hashMD5Handler() {
+        const input = document.getElementById('inputTextMD5').value;
+        const hashedValue = hashMD5(input);
+        document.getElementById('hashedValueMD5').innerText = hashedValue;
+    }
+
+    // Event handler for hashing text with CRC32
+    function hashCRC32Handler() {
+        const input = document.getElementById('inputTextCRC32').value;
+        const hashedValue = hashCRC32(input);
+        document.getElementById('hashedValueCRC32').innerText = hashedValue;
+    }
+
+    // Event handler for hashing message with SHA-256
+    async function hashMessageHandler() {
+        const message = document.getElementById('message').value;
+        const hashResult = document.getElementById('hashResult');
+
+        const hashHex = await hashMessageWithWebCrypto(message);
+        hashResult.textContent = "SHA-256 hash of '" + message + "': " + hashHex;
+    }
+
+    // Event handler for calculating CRC
+    function calculateCRCHandler() {
+        const inputData = document.getElementById('inputData').value;
+        const crcValue = calculateCRC(inputData);
+        document.getElementById('crcResult').textContent = "CRC of '" + inputData + "': " + crcValue;
+    }
+
+    // Event handler for calculating CRC for message or file
+    function calculateCRCForMessageOrFileHandler() {
+        const input = document.getElementById('crcInput').value;
+        const crcValue = calculateCRCForMessageOrFile(input);
+        document.getElementById('crcResultForMessageOrFile').textContent = "CRC of the message or file: " + crcValue;
+    }
+
+    // Attaching event handlers to buttons
+    document.getElementById('hashSHA256Button').addEventListener('click', hashSHA256Handler);
+    document.getElementById('hashMD5Button').addEventListener('click', hashMD5Handler);
+    document.getElementById('hashCRC32Button').addEventListener('click', hashCRC32Handler);
+    document.getElementById('hashMessageButton').addEventListener('click', hashMessageHandler);
+    document.getElementById('calculateCRCButton').addEventListener('click', calculateCRCHandler);
+    document.getElementById('calculateCRCForMessageOrFileButton').addEventListener('click', calculateCRCForMessageOrFileHandler);
+</script>
+
+<!-- Return button to go back to the main menu -->
+<a href="index.html" class="returnButton">Return to Main Menu</a>
+</body>
+</html>

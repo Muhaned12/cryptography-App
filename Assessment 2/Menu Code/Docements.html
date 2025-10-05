@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AES Encrypt/Decrypt Files</title>
+    <!-- Include external CSS file for styling -->
+    <link rel="stylesheet" href="Docements.css">
+    <!-- Include CryptoJS library for AES encryption/decryption -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.0.0/crypto-js.min.js"></script>
+    <!-- Include js-sha256 library for SHA-256 hashing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sha256/0.9.0/sha256.min.js"></script>
+    <script>
+        // Global variables for IV (Initialization Vector), useIV flag, and HMAC
+        let iv = null;
+        let useIV = true;
+        let Hmac = null;
+
+        // Function to read file contents asynchronously
+        function readFile(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                callback(e.target.result);
+            };
+            reader.readAsText(file);
+        }
+
+        // Function to encrypt data using AES
+        function encryptData(clearData, hashedPwd, useIV) {
+            let message;
+            if (useIV) {
+                // Generate random IV if IV is to be used
+                let randomBytes = CryptoJS.lib.WordArray.random(128/8).toString();
+                iv = CryptoJS.enc.Hex.parse(randomBytes);
+                message = CryptoJS.AES.encrypt(clearData, CryptoJS.enc.Hex.parse(hashedPwd), {iv: iv});
+            } else {
+                message = CryptoJS.AES.encrypt(clearData, hashedPwd);
+            }
+            return message.toString();
+        }
+
+        // Function to decrypt data using AES
+        function decryptData(encryptedData, hashedPwd, useIV) {
+            let code;
+            if (useIV) {
+                code = CryptoJS.AES.decrypt(encryptedData, CryptoJS.enc.Hex.parse(hashedPwd), {iv: iv});
+            } else {
+                code = CryptoJS.AES.decrypt(encryptedData, hashedPwd);
+            }
+            let decryptedMessage = "";
+            if (code.sigBytes < 0) {
+                decryptedMessage = `Couldn't decrypt! It is probable that an incorrect password was used.`;
+                return decryptedMessage;
+            }
+            decryptedMessage = code.toString(CryptoJS.enc.Utf8);
+            return decryptedMessage;
+        }
+
+        // Function to handle encryption from file input
+        function encryptFromFile() {
+            var password = document.querySelector("#password").value;
+            var file = document.querySelector("#file_input").files[0];
+            var useIV = document.querySelector("#useIVCheckBox").checked;
+            var hashedPwd = CryptoJS.SHA256(password).toString();
+
+            // Read file contents and encrypt
+            readFile(file, function(clearData) {
+                var encryptedData = encryptData(clearData, hashedPwd, useIV);
+                document.querySelector("#cipher_output").innerHTML = encryptedData;
+            });
+        }
+
+        // Function to handle decryption from file input
+        function decryptFromFile() {
+            var password = document.querySelector("#password").value;
+            var encryptedData = document.querySelector("#cipher_output").innerText;
+            var useIV = document.querySelector("#useIVCheckBox").checked;
+            var hashedPwd = CryptoJS.SHA256(password).toString();
+
+            // Decrypt encrypted data
+            var decryptedData = decryptData(encryptedData, hashedPwd, useIV);
+            document.querySelector("#cleartext_output").innerHTML = decryptedData;
+        }
+
+        // Function to generate HMAC
+        function generateHmac() {
+            let cleartext_pwd = document.querySelector("#password").value;
+            let encryptedData = document.querySelector("#cipher_output").innerHTML;
+            let macKey = CryptoJS.SHA256(cleartext_pwd).toString();
+            let hash = CryptoJS.HmacSHA256(`${iv}:${encryptedData}`, macKey);
+            Hmac = hash;
+            document.querySelector("#hmac").innerHTML = Hmac;
+        }
+
+        // Function to validate HMAC
+        function validateMac() {
+            let cleartext_pwd = document.querySelector("#password").value;
+            let encryptedData = document.querySelector("#cipher_output").innerHTML;
+            let key = CryptoJS.SHA256(cleartext_pwd).toString();
+            let generatedMac = CryptoJS.HmacSHA256(`${iv}:${encryptedData}`, key).toString();
+
+            console.log("Original HMAC:", Hmac);
+            console.log("Generated HMAC for validation:", generatedMac);
+
+            let validation = (generatedMac == Hmac.toString());
+            document.querySelector("#validated").innerHTML = validation ? "Valid" : "Invalid";
+        }
+    </script>
+</head>
+<body>
+<!-- Input fields, buttons, and output areas -->
+<p><input type="text" id="password" placeholder="password"></p>
+<input id="file_input" type="file">
+<button onclick="encryptFromFile()">encrypt</button>
+<label for="useIVCheckBox">Use IV (Init Vector)</label>
+<input id="useIVCheckBox" type="checkbox" checked>
+<div id="cipher_output" class="selectable"></div>
+<button onclick="decryptFromFile()">decrypt</button>
+<div id="cleartext_output"></div>
+<!-- HMAC generation and validation buttons -->
+<div>
+    <button onclick="generateHmac()">Hmac</button>
+    <span id="hmac"></span>
+</div>
+<div>
+    <button onclick="validateMac()">Validate MAC</button>
+    <span id="validated"></span>
+    <!-- Return button -->
+    <a href="index.html" class="returnButton">Return</a>
+</div>
+</body>
+</html>

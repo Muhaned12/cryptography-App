@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Metadata for character encoding and viewport -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Title and stylesheet -->
+    <title>Bit-wise Stream Cipher & CRC Check</title>
+    <link rel="stylesheet" href="Bit-wiseStreamCipher.css">
+    <!-- CryptoJS library for cryptographic operations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+<!-- Main application content -->
+<div class="app">
+    <!-- Bit-wise Stream Cipher section -->
+    <h1>Bit-wise Stream Cipher </h1>
+    <!-- Textareas for plaintext and key input -->
+    <textarea id="plaintext" rows="4" cols="50" placeholder="Enter plaintext"></textarea><br>
+    <textarea id="key" rows="1" cols="50" placeholder="Enter key"></textarea><br>
+    <!-- Buttons for encryption and decryption -->
+    <button class="encrypt-btn" onclick="encryptText()">Encrypt</button>
+    <button class="encrypt-btn" onclick="decryptText()">Decrypt</button><br><br>
+    <!-- Output textarea for displaying encrypted or decrypted text -->
+    <textarea id="output" rows="4" cols="50" placeholder="Output will appear here"></textarea>
+
+    <!-- CRC Check section -->
+    <h1>CRC Check</h1>
+    <!-- Section for checking CRC for a message -->
+    <section>
+        <h2>Check CRC for Message</h2>
+        <!-- Input field for entering a message -->
+        <label for="message">Enter message:</label><br>
+        <input type="text" id="message" placeholder="Enter message"><br><br>
+        <!-- Button for calculating CRC for the entered message -->
+        <button class="encrypt-btn" onclick="calculateCRCForMessage()">Check CRC</button><br><br>
+        <!-- Display area for CRC result for the message -->
+        <div id="crcResultMessage"></div>
+    </section>
+    <!-- Section for checking CRC for a file -->
+    <section>
+        <h2>Check CRC for File</h2>
+        <!-- Input field for selecting a file -->
+        <input type="file" id="fileInput"><br><br>
+        <!-- Button for calculating CRC for the selected file -->
+        <button class="encrypt-btn" onclick="calculateCRCForFile()">Check CRC</button><br><br>
+        <!-- Display area for CRC result for the file -->
+        <div id="crcResultFile"></div>
+    </section>
+</div>
+<!-- Return button to go back to the main menu -->
+<a href="index.html" class="returnButton">Return to Main Menu</a>
+
+<!-- JavaScript section containing functions for encryption, decryption, and CRC calculation -->
+<script>
+    // Bit-wise Stream Cipher functions
+    function encrypt(plaintext, key) {
+        // Encrypts plaintext using AES encryption with the provided key
+        let ciphertext = CryptoJS.AES.encrypt(plaintext, key).toString();
+        return ciphertext;
+    }
+
+    function decrypt(ciphertext, key) {
+        // Decrypts ciphertext using AES decryption with the provided key
+        let bytes = CryptoJS.AES.decrypt(ciphertext, key);
+        let plaintext = bytes.toString(CryptoJS.enc.Utf8);
+        return plaintext;
+    }
+
+    function encryptText() {
+        // Retrieves plaintext and key, encrypts the plaintext, and displays the ciphertext
+        const plaintext = document.getElementById('plaintext').value;
+        const key = document.getElementById('key').value;
+        const ciphertext = encrypt(plaintext, key);
+        document.getElementById('output').value = ciphertext;
+    }
+
+    function decryptText() {
+        // Retrieves ciphertext and key, decrypts the ciphertext, and displays the plaintext
+        const ciphertext = document.getElementById('output').value;
+        const key = document.getElementById('key').value;
+        const plaintext = decrypt(ciphertext, key);
+        document.getElementById('output').value = plaintext;
+    }
+
+    // CRC32 implementation for messages
+    function calculateCRCForMessage() {
+        // Calculates CRC for the entered message and displays the result
+        const message = document.getElementById('message').value;
+        const crc = crc32(message);
+        document.getElementById('crcResultMessage').innerText = "CRC of message: " + crc;
+    }
+
+    // CRC32 implementation for files
+    function calculateCRCForFile() {
+        // Calculates CRC for the selected file and displays the result
+        const fileInput = document.getElementById('fileInput');
+        const file = fileInput.files[0];
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const content = event.target.result;
+                const crc = crc32(content);
+                document.getElementById('crcResultFile').innerText = "CRC of file: " + crc;
+            };
+            reader.readAsText(file);
+        } else {
+            alert('No file selected.');
+        }
+    }
+
+    // CRC32 implementation
+    function crc32(input) {
+        // Calculates CRC32 checksum for the input data
+        const crcTable = makeCRCTable();
+        let crc = 0xFFFFFFFF; // Initial CRC value
+
+        for (let i = 0; i < input.length; i++) {
+            const byte = input.charCodeAt(i) & 0xFF;
+            crc = (crc >>> 8) ^ crcTable[(crc ^ byte) & 0xFF];
+        }
+
+        // Finalizes CRC value
+        crc ^= 0xFFFFFFFF;
+
+        return crc.toString(16).toUpperCase(); // Returns CRC as hexadecimal string
+    }
+
+    // Generates CRC32 lookup table
+    function makeCRCTable() {
+        // Generates a lookup table for CRC32 calculation
+        let crcTable = [];
+        let c;
+        for (let n = 0; n < 256; n++) {
+            c = n;
+            for (let k = 0; k < 8; k++) {
+                c = ((c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1));
+            }
+            crcTable[n] = c;
+        }
+        return crcTable;
+    }
+</script>
+</body>
+</html>

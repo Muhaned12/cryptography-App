@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Keyed Hashing Algorithm</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f3f3;
+            margin: 0;
+            padding: 0;
+        }
+
+        .app {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        textarea,
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: none;
+            background-color: #007bff;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Page-Specific Styles */
+        p {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .returnButton {
+            display: block;
+            width: 200px;
+            margin: 0 auto;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: #fff;
+            font-size: 16px;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .returnButton:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <h1>Keyed Hashing Algorithm</h1>
+    <div>
+        <input type="radio" id="textOption" name="inputOption" checked>
+        <label for="textOption">Text Input</label>
+        <input type="radio" id="fileOption" name="inputOption">
+        <label for="fileOption">File Input</label>
+    </div>
+    <div id="textInput">
+        <input type="text" id="messageInput" placeholder="Enter your message">
+    </div>
+    <div id="fileInput" style="display: none;">
+        <input type="file" id="fileInputField">
+    </div>
+    <button onclick="generateHash()">Generate Hash</button>
+    <button onclick="encrypt()">Encrypt</button>
+    <button onclick="decrypt()">Decrypt</button>
+    <div id="result"></div>
+</div>
+
+<script>
+    // Function to generate a hash based on user input
+    async function generateHash() {
+        var message;
+        if (document.getElementById("textOption").checked) {
+            message = document.getElementById("messageInput").value;
+        } else {
+            var fileInput = document.getElementById("fileInputField").files[0];
+            if (!fileInput) {
+                alert("Please select a file.");
+                return;
+            }
+            message = await readFileAsArrayBuffer(fileInput);
+        }
+
+        var key = "SecretKey123"; // Key for hashing
+
+        // Check if the message is not empty
+        if (!message) {
+            alert("Please enter a message or select a file.");
+            return;
+        }
+
+        // Convert the key and message to Uint8Arrays
+        var keyBytes = new TextEncoder().encode(key);
+        var messageBytes = new Uint8Array(message);
+
+        // Perform the HMAC-SHA256 hash
+        var hashBytes = await hmacSha256(keyBytes, messageBytes);
+
+        // Convert the hash bytes to a hex string
+        var hashHex = bytesToHex(hashBytes);
+
+        // Display the result
+        var resultElement = document.getElementById("result");
+        resultElement.innerHTML = "Hash: " + hashHex;
+    }
+
+    async function hmacSha256(key, message) {
+        var blockSize = 64; // HMAC block size (in bytes)
+        var hashSize = 32; // SHA-256 digest size (in bytes)
+
+        // Prepare the key
+        if (key.length > blockSize) {
+            key = await sha256(key);
+        } else if (key.length < blockSize) {
+            key = padKey(key);
+        }
+
+        // Compute inner padding and outer padding
+        var innerPadding = new Uint8Array(blockSize);
+        var outerPadding = new Uint8Array(blockSize);
+        for (var i = 0; i < blockSize; i++) {
+            innerPadding[i] = key[i] ^ 0x36;
+            outerPadding[i] = key[i] ^ 0x5C;
+        }
+
+        // Compute inner hash
+        var innerHash = new Uint8Array(innerPadding.length + message.length);
+        innerHash.set(innerPadding);
+        innerHash.set(message, innerPadding.length);
+        innerHash = await sha256(innerHash);
+
+        // Compute outer hash
+        var outerHash = new Uint8Array(outerPadding.length + hashSize);
+        outerHash.set(outerPadding);
+        outerHash.set(innerHash, outerPadding.length);
+        outerHash = await sha256(outerHash);
+
+        return outerHash;
+    }
+    // Function to pad the key if its length is less than the block size
+
+    function padKey(key) {
+        var paddedKey = new Uint8Array(64);
+        paddedKey.set(key);
+        return paddedKey;
+    }
+
+    async function sha256(message) {
+        var hashBuffer = await crypto.subtle.digest("SHA-256", message);
+        var hashArray = Array.from(new Uint8Array(hashBuffer));
+        return new Uint8Array(hashArray);
+    }
+    // Function to convert bytes to hexadecimal string
+    function bytesToHex(bytes) {
+        var hexBytes = [];
+        for (var i = 0; i < bytes.length; i++) {
+            var hex = bytes[i].toString(16);
+            if (hex.length === 1) {
+                hex = "0" + hex;
+            }
+            hexBytes.push(hex);
+        }
+        return hexBytes.join("");
+    }
+    // Function to read a file as an array buffer
+    function readFileAsArrayBuffer(file) {
+        return new Promise((resolve, reject) => {
+            var reader = new FileReader();
+            reader.onload = function (event) {
+                resolve(event.target.result);
+            };
+            reader.onerror = function (error) {
+                reject(error);
+            };
+            reader.readAsArrayBuffer(file);
+        });
+    }
+    // Function to perform encryption based on user input
+    function encrypt() {
+        var message;
+        if (document.getElementById("textOption").checked) {
+            message = document.getElementById("messageInput").value;
+            var key = "SecretKey123"; // Key for encryption
+            var encryptedMessage = CryptoJS.AES.encrypt(message, key).toString();
+            document.getElementById("result").innerHTML = "Encrypted Message: " + encryptedMessage;
+        } else {
+            var fileInput = document.getElementById("fileInputField").files[0];
+            if (!fileInput) {
+                alert("Please select a file.");
+                return;
+            }
+
+            var reader = new FileReader();
+            reader.onload = function(event) {
+                var fileData = new Uint8Array(event.target.result);
+                var key = "SecretKey123"; // Key for encryption
+                var encryptedMessage = CryptoJS.AES.encrypt(CryptoJS.lib.WordArray.create(fileData), key).toString();
+                document.getElementById("result").innerHTML = "Encrypted Message: " + encryptedMessage;
+            };
+            reader.readAsArrayBuffer(fileInput);
+        }
+    }
+    // Function to perform decryption based on user input
+    function decrypt() {
+        var encryptedMessage = document.getElementById("result").textContent.split(": ")[1];
+        var key = "SecretKey123"; // Key for decryption
+
+        var decryptedBytes = CryptoJS.AES.decrypt(encryptedMessage, key);
+
+        // Handle decrypted result as binary data
+        var decryptedBinary = decryptedBytes.toString(CryptoJS.enc.Latin1); // Treat as Latin1 (ISO-8859-1) binary data
+
+        // Example: Writing decrypted binary data to a file
+        var blob = new Blob([decryptedBinary]);
+        var downloadLink = document.createElement("a");
+        downloadLink.href = window.URL.createObjectURL(blob);
+        downloadLink.download = "decrypted_file";
+        downloadLink.click();
+    }
+
+    document.getElementById("textOption").addEventListener("click", function() {
+        document.getElementById("textInput").style.display = "block";
+        document.getElementById("fileInput").style.display = "none";
+    });
+
+    document.getElementById("fileOption").addEventListener("click", function() {
+        document.getElementById("textInput").style.display = "none";
+        document.getElementById("fileInput").style.display = "block";
+    });
+</script>
+<a href="index.html" class="returnButton">Return to Main Menu</a>
+</body>
+</html>

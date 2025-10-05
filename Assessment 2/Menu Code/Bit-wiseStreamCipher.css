@@ -1,0 +1,91 @@
+/* styles.css */
+
+/* General Styles */
+/* Setting basic styles for the body */
+body {
+    font-family: Arial, sans-serif; /* Setting the font family for the whole document */
+    background-color: #f3f3f3; /* Setting the background color for the body */
+    margin: 0; /* Removing default margin */
+    padding: 0; /* Removing default padding */
+}
+
+/* Styles for the main application container */
+.app {
+    max-width: 800px; /* Setting maximum width for the container */
+    margin: 50px auto; /* Centering the container horizontally with 50px margin from the top */
+    padding: 20px; /* Adding padding inside the container */
+    background-color: #fff; /* Setting background color for the container */
+    border-radius: 10px; /* Adding rounded corners to the container */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Adding a shadow effect to the container */
+}
+
+/* Centering the heading */
+h1 {
+    text-align: center;
+}
+
+/* Styling for labels */
+label {
+    display: block; /* Making labels block elements for better layout */
+    margin-bottom: 5px; /* Adding space below labels */
+}
+
+/* Styling for text areas and text input fields */
+textarea,
+input[type="text"] {
+    width: 100%; /* Making text areas and input fields take up full width */
+    padding: 10px; /* Adding padding inside text areas and input fields */
+    margin-bottom: 10px; /* Adding space below text areas and input fields */
+    border-radius: 5px; /* Adding rounded corners to text areas and input fields */
+    border: 1px solid #ccc; /* Adding a border with light gray color */
+    box-sizing: border-box; /* Including padding and border in the element's total width and height */
+}
+
+/* Styling for buttons */
+button {
+    width: 100%; /* Making buttons take up full width */
+    padding: 10px; /* Adding padding inside buttons */
+    margin-bottom: 10px; /* Adding space below buttons */
+    border-radius: 5px; /* Adding rounded corners to buttons */
+    border: none; /* Removing border */
+    background-color: #007bff; /* Setting background color for buttons */
+    color: #fff; /* Setting text color for buttons */
+    font-size: 16px; /* Setting font size for buttons */
+    cursor: pointer; /* Changing cursor to pointer on hover */
+    transition: background-color 0.3s ease; /* Adding transition effect for background color change */
+}
+
+/* Changing button background color on hover */
+button:hover {
+    background-color: #0056b3;
+}
+
+/* Page-Specific Styles */
+
+/* Centering paragraphs */
+p {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Styling for return button */
+.returnButton {
+    display: block; /* Making return button a block element for better layout */
+    width: 200px; /* Setting width for return button */
+    margin: 0 auto; /* Centering return button horizontally */
+    padding: 10px; /* Adding padding inside return button */
+    border: none; /* Removing border */
+    border-radius: 5px; /* Adding rounded corners to return button */
+    background-color: #007bff; /* Setting background color for return button */
+    color: #fff; /* Setting text color for return button */
+    font-size: 16px; /* Setting font size for return button */
+    text-align: center; /* Centering text inside return button */
+    text-decoration: none; /* Removing default underline decoration */
+    cursor: pointer; /* Changing cursor to pointer on hover */
+    transition: background-color 0.3s ease; /* Adding transition effect for background color change */
+}
+
+/* Changing return button background color on hover */
+.returnButton:hover {
+    background-color: #0056b3;
+}

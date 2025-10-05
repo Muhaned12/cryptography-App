@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DES Encryption/Decryption</title>
+    <!-- Linking external CSS file for styling -->
+    <link rel="stylesheet" href="DESBlockCipher.css">
+    <!-- Including CryptoJS library for cryptographic functions -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script>
+        // Function to encrypt data
+        function encrypt() {
+            // Retrieving encryption key and message from input fields
+            const key = document.getElementById('key').value;
+            const message = document.getElementById('message').value;
+
+            // Check if message is a file
+            const fileInput = document.getElementById('fileInput');
+            if (fileInput.files.length > 0) {
+                // If message is a file, read the file content
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const fileContent = e.target.result;
+                    // Encrypt file content using DES algorithm
+                    const encrypted = CryptoJS.DES.encrypt(fileContent, key).toString();
+                    // Trigger file download with encrypted content
+                    download(encrypted, 'encrypted.txt', 'text/plain');
+                    // Display encrypted content for decryption
+                    document.getElementById('decryptionInput').value = encrypted;
+                };
+                reader.readAsBinaryString(fileInput.files[0]); // Read file as binary string
+            } else {
+                // If message is not a file, encrypt message using DES algorithm
+                const encrypted = CryptoJS.DES.encrypt(message, key).toString();
+                // Trigger download with encrypted content
+                download(encrypted, 'encrypted.txt', 'text/plain');
+                // Display encrypted content for decryption
+                document.getElementById('decryptionInput').value = encrypted;
+            }
+        }
+
+        // Function to decrypt data
+        function decrypt() {
+            // Retrieving decryption key and encrypted message from input fields
+            const key = document.getElementById('decryptionKey').value;
+            const encrypted = document.getElementById('decryptionInput').value;
+            // Decrypt encrypted message using DES algorithm
+            const decrypted = CryptoJS.DES.decrypt(encrypted, key).toString(CryptoJS.enc.Utf8);
+            // Trigger download with decrypted content
+            download(decrypted, 'decrypted.txt', 'text/plain');
+        }
+
+        // Function to trigger file download
+        function download(data, filename, type) {
+            // Create a Blob object containing data
+            const file = new Blob([data], { type: type });
+            // Check if browser supports the 'msSaveOrOpenBlob' method (for IE)
+            if (window.navigator.msSaveOrOpenBlob)
+                window.navigator.msSaveOrOpenBlob(file, filename); // Trigger download in IE
+            else { // For other browsers
+                const a = document.createElement("a"),
+                    url = URL.createObjectURL(file);
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click(); // Simulate click event to trigger download
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(url);
+                }, 0); // Cleanup after download
+            }
+        }
+    </script>
+</head>
+<body>
+<div class="app">
+    <!-- Heading for the application -->
+    <h1>DES Encryption/Decryption</h1>
+    <!-- Input field for encryption key -->
+    <label for="key">Encryption Key:</label>
+    <input type="text" id="key" name="key">
+    <!-- Input field for message to be encrypted -->
+    <label for="message">Message:</label>
+    <input type="text" id="message" name="message">
+    <!-- Input field for selecting a file to encrypt -->
+    <input type="file" id="fileInput">
+    <!-- Button to trigger encryption -->
+    <button class="encrypt-btn" onclick="encrypt()">Encrypt</button>
+
+    <!-- Input field for decryption key -->
+    <label for="decryptionKey">Decryption Key:</label>
+    <input type="text" id="decryptionKey" name="decryptionKey">
+    <!-- Input field for encrypted message (to be decrypted) -->
+    <label for="decryptionInput">Encrypted Message:</label>
+    <input type="text" id="decryptionInput" name="decryptionInput">
+    <!-- Button to trigger decryption -->
+    <button class="encrypt-btn" onclick="decrypt()">Decrypt</button>
+</div>
+<!-- Link to return to main menu -->
+<a href="index.html" class="returnButton">Return to Main Menu</a>
+</body>
+</html>

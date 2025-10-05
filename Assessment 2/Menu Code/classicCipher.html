@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="classicCipher.css"> <!-- Importing CSS stylesheet -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Importing Chart.js library -->
+    <title>Caesar Cipher App with Letter Frequency Analysis</title>
+</head>
+<body>
+
+<div class="app">
+    <h1>Caesar Cipher with Letter Frequency Analysis</h1>
+
+    <!-- Input fields for text and shift -->
+    <label for="text">Text:</label>
+    <textarea id="text" rows="5" cols="50"></textarea>
+    <br>
+    <label for="shift">Shift:</label>
+    <input type="number" id="shift" min="1" max="26" value="3">
+    <br>
+
+    <!-- Button to trigger encryption and analysis -->
+    <button onclick="encryptAndAnalyze()" class="encrypt-btn">Encrypt and Analyze</button>
+    <br>
+
+    <!-- Output fields for encrypted text and letter distribution -->
+    <label for="output">Output:</label>
+    <textarea id="output" rows="5" cols="50"></textarea>
+    <br>
+    <label for="letterDistribution">Letter Distribution:</label>
+    <textarea id="letterDistribution" rows="5" cols="50"></textarea>
+    <br>
+
+    <!-- Canvas for displaying letter distribution chart -->
+    <canvas id="letterChart" width="400" height="400"></canvas>
+</div>
+
+<!-- Link to return to main menu -->
+<a href="index.html" class="returnButton">Return to Main Menu</a>
+
+<script>
+    var myChart;
+
+    // Function to perform Caesar Cipher encryption
+    function caesarCipher(text, shift) {
+        var result = '';
+        for (var i = 0; i < text.length; i++) {
+            var char = text[i];
+            var code = text.charCodeAt(i);
+
+            if (code >= 65 && code <= 90) {
+                char = String.fromCharCode(((code - 65 + shift) % 26) + 65);
+            } else if (code >= 97 && code <= 122) {
+                char = String.fromCharCode(((code - 97 + shift) % 26) + 97);
+            }
+
+            result += char;
+        }
+
+        return result;
+    }
+
+    // Function to create a bar chart using Chart.js library
+    function createBarChart(letterDistribution) {
+        if (myChart) {
+            myChart.destroy();
+        }
+
+        var ctx = document.getElementById('letterChart').getContext('2d');
+        myChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: Object.keys(letterDistribution),
+                datasets: [{
+                    label: 'English Letter Distribution',
+                    data: Object.values(letterDistribution),
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+
+    // Function to encrypt input text and analyze its letter distribution
+    function encryptAndAnalyze() {
+        var text = document.getElementById('text').value.toLowerCase();
+        var shift = parseInt(document.getElementById('shift').value);
+        var output = document.getElementById('output');
+        var letterDistribution = document.getElementById('letterDistribution');
+
+        // Encrypt the text using Caesar Cipher
+        output.value = caesarCipher(text, shift);
+
+        // Count letter frequency for letter distribution analysis
+        var frequencyTable = {};
+        for (var i = 0; i < text.length; i++) {
+            var char = text[i].toLowerCase();
+            if (char >= 'a' && char <= 'z') {
+                frequencyTable[char] = (frequencyTable[char] || 0) + 1;
+            }
+        }
+
+        // Generate text representation of letter distribution
+        var letterDistributionText = '';
+        for (var letter in frequencyTable) {
+            letterDistributionText += letter + ': ' + frequencyTable[letter] + '\n';
+        }
+        letterDistribution.value = letterDistributionText;
+
+        // Create bar chart for letter distribution visualization
+        createBarChart(frequencyTable);
+    }
+</script>
+
+</body>
+</html>
